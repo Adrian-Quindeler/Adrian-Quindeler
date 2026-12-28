@@ -138,10 +138,6 @@
 	line-height: 1.55;
 }
 
-.about-detail-body small {
-	font-size: 0.95rem;
-}
-
 /* ——— Experiência ——— */
 .experience-content,
 .education-content {
@@ -300,7 +296,6 @@
 	border-color: color-mix(in srgb, var(--color-section-ink) 28%, transparent);
 	background: color-mix(in srgb, var(--color-section-ink) 4%, transparent);
 	transform: translateY(-2px);
-	outline: none;
 }
 
 .project-image {
@@ -469,7 +464,6 @@
 	border-color: color-mix(in srgb, var(--color-section-ink) 28%, transparent);
 	background: color-mix(in srgb, var(--color-section-ink) 4%, transparent);
 	transform: translateY(-2px);
-	outline: none;
 }
 
 .contact-label {

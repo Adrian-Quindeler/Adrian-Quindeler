@@ -1,0 +1,66 @@
+/* Impressão — usada também para gerar o curriculo.pdf (npm run pdf) */
+@media print {
+	@page {
+		size: A4;
+		margin: 0;
+	}
+
+	* {
+		animation: none !important;
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+
+	html,
+	body {
+		background: var(--color-section-bg);
+	}
+
+	.site-header,
+	.footer,
+	.hero .hero-actions,
+	.project-number,
+	.project-arrow,
+	.contact-arrow {
+		display: none;
+	}
+
+	.hero {
+		min-height: auto;
+		padding: 2.5rem 1.5rem;
+	}
+
+	.hero .hero-container {
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.hero .hero-image {
+		width: 220px;
+	}
+
+	.about,
+	.experience,
+	.projects,
+	.education,
+	.contact {
+		padding-top: 2rem;
+		padding-bottom: 1rem;
+	}
+
+	.section-header {
+		margin-bottom: 1.25rem;
+		break-after: avoid;
+	}
+
+	.experience-item,
+	.education-item,
+	.project-card,
+	.contact {
+		break-inside: avoid;
+	}
+
+	.project-image {
+		display: none;
+	}
+}

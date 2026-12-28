@@ -5,7 +5,6 @@
 	--header-bg: #0b111a;
 	--header-text: #f8fafc;
 	--header-muted: #94a3b8;
-	--header-accent: #4ade80;
 
 	position: sticky;
 	top: 0;
@@ -130,7 +129,6 @@
 
 /* ——— Hero ——— */
 .hero {
-	--hero-bg: #0b111a;
 	--hero-surface: #111827;
 	--hero-text: #f8fafc;
 	--hero-muted: #94a3b8;
@@ -359,17 +357,6 @@
 	}
 }
 
-@keyframes hero-fade {
-	from {
-		opacity: 0;
-		transform: translateX(10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
 @media (max-width: 960px) {
 	.hero .hero-container {
 		grid-template-columns: 1fr;
@@ -384,10 +371,6 @@
 		justify-self: start;
 		width: 100%;
 		justify-content: start;
-	}
-
-	.hero .hero-aside {
-		padding-bottom: 0.5rem;
 	}
 }
 
@@ -418,10 +401,6 @@
 		bottom: 0.65rem;
 		padding: 0.4rem 0.65rem;
 		font-size: 0.72rem;
-	}
-
-	.hero .hero-aside {
-		max-width: 18rem;
 	}
 
 	.hero .hero-actions {

@@ -1,4 +1,8 @@
 .project-page {
+    --text-secondary: var(--color-muted);
+    --accent-color: var(--color-accent);
+    --border-color: color-mix(in srgb, var(--color-muted) 30%, transparent);
+
     max-width: 1200px;
     margin: 0 auto;
     padding: 3rem 2rem 8rem;
@@ -93,6 +97,10 @@
     align-items: start;
 }
 
+.project-page .project-content {
+    padding: 0;
+}
+
 .project-content section {
     margin-bottom: 7rem;
 }
@@ -120,7 +128,7 @@
 
 .project-sidebar {
     position: sticky;
-    top: 2rem;
+    top: 6rem;
 
     display: flex;
     flex-direction: column;
@@ -182,7 +190,7 @@
     border: 1px solid var(--border-color);
 }
 
-.feature-grid h3 {
+.project-page .feature-grid h3 {
     margin: 0 0 0.75rem;
 }
 

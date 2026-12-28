@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "pdf": "astro build && node scripts/gerar-pdf.mjs",
     "astro": "astro"
   },
   "dependencies": {
