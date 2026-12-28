@@ -19,12 +19,15 @@ if (!navegador) {
     throw new Error("Chrome ou Edge não encontrado. Informe o caminho em CHROME_PATH.");
 }
 
+const site = "https://perfil-blue.vercel.app";
 const pagina = resolve("dist/curriculo-temp.html");
 const saida = resolve("public/curriculo.pdf");
 const perfilTemp = mkdtempSync(join(tmpdir(), "curriculo-"));
 
-// Links internos não funcionam dentro do PDF; arquivos locais viram caminhos relativos.
+// No PDF, os links dos projetos apontam para o site publicado e os demais links internos
+// são removidos; arquivos locais viram caminhos relativos.
 const html = readFileSync("dist/index.html", "utf8")
+    .replace(/(<a\b[^>]*?) href="(\/projects\/[^"]*)"/g, `$1 href="${site}$2"`)
     .replace(/(<a\b[^>]*?) href="[/#][^"]*"/g, "$1")
     .replace(/(src|href)="\//g, '$1="./')
     .replaceAll('loading="lazy"', "");

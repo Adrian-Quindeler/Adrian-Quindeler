@@ -1,0 +1,286 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "./projects.css";
+---
+
+<Layout
+    title="Portfólio da jornalista Mariana Bernardino | Adrian Jansen Quindeler"
+    description="Case study do site de portfólio da jornalista Mariana Bernardino, com vídeos, reportagens e galerias de fotos."
+>
+
+    <div class="project-page">
+
+        <a href="/#projetos" class="project-back">
+            ← Voltar para projetos
+        </a>
+
+        <header class="project-hero">
+            <div class="project-meta">
+                <span>PUBLIC</span>
+                <span>PROJETO PROFISSIONAL</span>
+            </div>
+
+            <h1>Portfólio — Mariana Bernardino</h1>
+
+            <p class="project-subtitle">
+                Site de portfólio para uma jornalista, reunindo vídeos,
+                produções de TV, reportagens e fotografias em um só lugar.
+            </p>
+
+            <div class="project-technologies">
+                <span>Astro</span>
+                <span>TypeScript</span>
+                <span>Cloudinary</span>
+                <span>Vercel</span>
+            </div>
+
+            <div class="project-links">
+                <a href="https://portfolio-mariana-tau.vercel.app/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Adrian-Quindeler/Portfolio-Jornalista" target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
+            </div>
+        </header>
+
+        <figure class="project-cover">
+            <img
+                src="/img/projects/portfolio-jornalista-cover.jpg"
+                alt="Página inicial do portfólio da jornalista Mariana Bernardino"
+            />
+
+            <figcaption>
+                Página inicial do site, com apresentação e acesso aos trabalhos.
+            </figcaption>
+        </figure>
+
+        <div class="project-layout">
+            <article class="project-content">
+                <section>
+                    <p class="section-eyebrow">01 · Visão geral</p>
+
+                    <h2>Sobre o projeto</h2>
+
+                    <p>
+                        Site desenvolvido para a jornalista Mariana Bernardino
+                        apresentar sua trajetória e seus trabalhos a
+                        recrutadores e contratantes de serviços freelance.
+                    </p>
+
+                    <p>
+                        A página inicial traz apresentação, biografia, contato e
+                        acesso às quatro áreas de atuação: vídeos editados,
+                        produções de TV, reportagens e fotografias.
+                    </p>
+
+                    <h3>Meu papel</h3>
+
+                    <p>
+                        Desenvolvi o projeto por completo, da interface à
+                        publicação, incluindo os ajustes pedidos pela cliente
+                        depois que o site entrou no ar.
+                    </p>
+                </section>
+
+                <section>
+                    <p class="section-eyebrow">02 · Problema</p>
+
+                    <h2>O que o site resolve?</h2>
+
+                    <p>
+                        Os trabalhos estavam publicados em diferentes veículos e
+                        plataformas. O site organiza esse material em uma única
+                        página, com contexto e link para a publicação original.
+                    </p>
+
+                    <ul>
+                        <li>Vídeos, produções e reportagens separados por categoria</li>
+                        <li>Links diretos para as publicações originais</li>
+                        <li>Galerias próprias para cada cobertura fotográfica</li>
+                        <li>Contato por e-mail e telefone a um toque</li>
+                        <li>Navegação adaptada para celular</li>
+                    </ul>
+
+                    <h3>Resultado para a cliente</h3>
+
+                    <p>
+                        Um único endereço para enviar em candidaturas e
+                        propostas, com 12 vídeos, 2 produções de TV, 5
+                        reportagens e 7 galerias de fotos organizados e fáceis
+                        de consultar.
+                    </p>
+                </section>
+
+                <section>
+                    <p class="section-eyebrow">03 · Solução</p>
+
+                    <h2>Como funciona</h2>
+
+                    <p>
+                        Títulos, descrições e links ficam em catálogos
+                        TypeScript, separados das páginas. Para incluir um
+                        trabalho, basta adicionar um item ao catálogo, sem
+                        alterar o layout.
+                    </p>
+
+                    <p>
+                        As galerias são montadas durante o build: o site consulta
+                        a pasta correspondente no Cloudinary e gera a página com
+                        todas as fotos encontradas.
+                    </p>
+                </section>
+
+                <section>
+                    <p class="section-eyebrow">04 · Arquitetura</p>
+
+                    <h2>Arquitetura do site</h2>
+
+                    <p>
+                        O site é estático, gerado com Astro. O conteúdo é
+                        resolvido no build e as imagens são entregues pela CDN do
+                        Cloudinary.
+                    </p>
+
+                    <div class="architecture">
+                        <div class="architecture-node">
+                            Catálogos TS
+                        </div>
+
+                        <span>→</span>
+
+                        <div class="architecture-node">
+                            Build Astro
+                        </div>
+
+                        <span>→</span>
+
+                        <div class="architecture-node">
+                            Vercel
+                        </div>
+                    </div>
+
+                    <div class="architecture">
+                        <div class="architecture-node">
+                            Pastas no Cloudinary
+                        </div>
+
+                        <span>→</span>
+
+                        <div class="architecture-node">
+                            Galerias
+                        </div>
+
+                        <span>→</span>
+
+                        <div class="architecture-node">
+                            CDN
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <p class="section-eyebrow">05 · Funcionalidades</p>
+
+                    <h2>Principais funcionalidades</h2>
+
+                    <div class="feature-grid">
+                        <div>
+                            <h3>Trabalhos por categoria</h3>
+                            <p>
+                                Páginas de vídeos, produções e reportagens com
+                                capa, descrição e link externo.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Galerias de fotos</h3>
+                            <p>
+                                Foto em destaque e grade responsiva para cada
+                                cobertura.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Tema claro e escuro</h3>
+                            <p>
+                                Segue a preferência do sistema e guarda a escolha
+                                do visitante.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Acessibilidade</h3>
+                            <p>
+                                Textos alternativos, controles identificados e
+                                respeito à redução de movimento.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <p class="section-eyebrow">06 · Decisões técnicas</p>
+
+                    <h2>Algumas decisões importantes</h2>
+
+                    <h3>De servidor Express para site estático</h3>
+
+                    <p>
+                        A primeira versão usava Node.js e Express. Como o
+                        conteúdo não depende de processamento no servidor, o
+                        projeto foi refeito em Astro, com componentes
+                        reutilizáveis e páginas geradas no build.
+                    </p>
+
+                    <h3>Imagens fora do repositório</h3>
+
+                    <p>
+                        As fotos deixavam o repositório, o deploy e o
+                        carregamento lentos. No Cloudinary, cada imagem é
+                        entregue com formato, qualidade e tamanho adequados ao
+                        uso, e as galerias carregam as fotos sob demanda.
+                    </p>
+                </section>
+
+                <section>
+                    <p class="section-eyebrow">07 · Tecnologias</p>
+
+                    <h2>Stack</h2>
+
+                    <div class="stack-list">
+                        <span>Astro 7</span>
+                        <span>TypeScript</span>
+                        <span>CSS</span>
+                        <span>Cloudinary</span>
+                        <span>Font Awesome</span>
+                        <span>Vercel</span>
+                    </div>
+                </section>
+            </article>
+
+            <aside class="project-sidebar">
+                <div>
+                    <span>Tipo</span>
+                    <strong>Projeto para cliente</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong>No ar</strong>
+                </div>
+
+                <div>
+                    <span>Frontend</span>
+                    <strong>Astro / TypeScript</strong>
+                </div>
+
+                <div>
+                    <span>Images</span>
+                    <strong>Cloudinary</strong>
+                </div>
+
+                <div>
+                    <span>Deploy</span>
+                    <strong>Vercel</strong>
+                </div>
+            </aside>
+        </div>
+    </div>
+</Layout>

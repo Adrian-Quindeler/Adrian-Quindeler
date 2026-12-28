@@ -68,6 +68,32 @@
     font-size: 0.8rem;
 }
 
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    margin-top: 2rem;
+}
+
+.project-links a {
+    padding: 0.7rem 1.1rem;
+
+    border: 1px solid var(--accent-color);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    color: var(--accent-color);
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+    background: var(--accent-color);
+    color: var(--color-bg);
+}
+
 .project-cover {
     margin: 0 0 6rem;
 }

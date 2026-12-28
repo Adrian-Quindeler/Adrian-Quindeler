@@ -23,18 +23,23 @@ import "./projects.css";
             <h1>Autoatendimento — Maria Bonita</h1>
 
             <p class="project-subtitle">
-                Sistema de autoatendimento para lanchonete com pedidos,
-                pagamento online, consulta de status e painel administrativo.
+                Sistema de autoatendimento para lanchonete com montagem do
+                pedido no totem, pagamento por Pix e painel administrativo.
             </p>
 
             <div class="project-technologies">
                 <span>HTML</span>
                 <span>CSS</span>
                 <span>JavaScript</span>
+                <span>TypeScript</span>
                 <span>Node.js</span>
                 <span>Express</span>
-                <span>Supabase</span>
+                <span>MySQL</span>
                 <span>Mercado Pago</span>
+            </div>
+
+            <div class="project-links">
+                <a href="https://github.com/Adrian-Quindeler/Sistema-de-Autoatendimento-MB" target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
             </div>
         </header>
 
@@ -66,7 +71,16 @@ import "./projects.css";
                         A solução permite que vários clientes façam seus
                         pedidos simultaneamente em totens independentes,
                         reduzindo filas e organizando o atendimento desde a
-                        escolha dos produtos até o acompanhamento do pedido.
+                        escolha dos produtos até a finalização pela equipe.
+                    </p>
+
+                    <h3>Meu papel</h3>
+
+                    <p>
+                        O projeto foi feito em equipe, com quatro integrantes
+                        atuando em diferentes áreas. Na programação, trabalhei
+                        nas telas do totem, na API em Node.js, na integração com
+                        o Mercado Pago e na migração do banco de dados.
                     </p>
                 </section>
 
@@ -85,11 +99,20 @@ import "./projects.css";
                         <li>Redução de filas em horários de alta movimentação</li>
                         <li>Pedidos simultâneos em totens independentes</li>
                         <li>Seleção de produtos com controle de quantidade</li>
-                        <li>Pagamento por cartão, Pix ou boleto</li>
-                        <li>Consulta do status do pedido</li>
+                        <li>Busca de produtos por nome no totem</li>
+                        <li>Pagamento por Pix pelo Mercado Pago</li>
+                        <li>Lista de pedidos em aberto para a equipe</li>
                         <li>Visualização de vendas e produtos no painel</li>
-                        <li>Coleta de avaliação após o pagamento</li>
                     </ul>
+
+                    <h3>Resultado para o cliente</h3>
+
+                    <p>
+                        O cliente monta o pedido no próprio ritmo e vê o total
+                        antes de pagar, com menos dependência do balcão. A
+                        equipe atualiza o catálogo sem mexer no código e
+                        acompanha a quantidade de vendas e a receita no painel.
+                    </p>
                 </section>
 
                 <section>
@@ -107,14 +130,14 @@ import "./projects.css";
                     <p>
                         Na tela de pagamento, o sistema apresenta os produtos,
                         os valores individuais e o total da compra. A integração
-                        com o Mercado Pago cria a preferência e encaminha o
-                        cliente para um checkout seguro.
+                        com o Mercado Pago cria a preferência e abre o checkout
+                        com Pix como forma de pagamento padrão.
                     </p>
 
                     <p>
-                        Após a criação do pedido e o retorno do pagamento, o
-                        cliente pode consultar seu status. Ao final do fluxo,
-                        um popup permite registrar uma avaliação da experiência.
+                        No painel, a equipe acompanha os pedidos em aberto,
+                        finaliza os que já foram entregues e mantém o catálogo,
+                        com preço, categoria, estoque e imagem de cada produto.
                     </p>
                 </section>
 
@@ -143,13 +166,19 @@ import "./projects.css";
                         <span>→</span>
 
                         <div class="architecture-node">
-                            Supabase
+                            MySQL
                         </div>
                     </div>
 
                     <div class="architecture">
                         <div class="architecture-node">
-                            Pedido
+                            Carrinho
+                        </div>
+
+                        <span>→</span>
+
+                        <div class="architecture-node">
+                            API Express
                         </div>
 
                         <span>→</span>
@@ -157,18 +186,13 @@ import "./projects.css";
                         <div class="architecture-node">
                             Mercado Pago
                         </div>
-
-                        <span>→</span>
-
-                        <div class="architecture-node">
-                            Status
-                        </div>
                     </div>
 
                     <p>
-                        O backend em Node.js e Express expõe a API REST, cria e
-                        envia pedidos ao banco PostgreSQL do Supabase e integra
-                        o fluxo de pagamento ao Mercado Pago.
+                        O backend em Node.js, Express e TypeScript expõe a API
+                        REST de produtos, pedidos, usuários e upload de imagens,
+                        acessa o MySQL com consultas parametrizadas e integra o
+                        pagamento ao Mercado Pago.
                     </p>
                 </section>
 
@@ -181,16 +205,16 @@ import "./projects.css";
                         <div>
                             <h3>Identificação do cliente</h3>
                             <p>
-                                Tela inicial para informar o nome e associar a
-                                compra ao cliente.
+                                Tela inicial para informar o nome, exibido
+                                durante a compra.
                             </p>
                         </div>
 
                         <div>
                             <h3>Seleção de produtos</h3>
                             <p>
-                                Catálogo com controle de quantidade para montar
-                                o pedido diretamente no totem.
+                                Catálogo por categoria, com busca por nome e
+                                controle de quantidade.
                             </p>
                         </div>
 
@@ -203,26 +227,26 @@ import "./projects.css";
                         </div>
 
                         <div>
-                            <h3>Pagamento online</h3>
+                            <h3>Pagamento por Pix</h3>
                             <p>
-                                Checkout integrado ao Mercado Pago para cartão,
-                                Pix e boleto.
+                                Checkout integrado ao Mercado Pago, aberto a
+                                partir do resumo da compra.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Status do pedido</h3>
+                            <h3>Gestão de pedidos</h3>
                             <p>
-                                Consulta do andamento do pedido após sua criação
-                                e pagamento.
+                                Lista de pedidos em aberto para a equipe, com
+                                itens, valor, pagamento e finalização.
                             </p>
                         </div>
 
                         <div>
                             <h3>Painel administrativo</h3>
                             <p>
-                                Visualização de vendas e gerenciamento dos
-                                produtos da lanchonete.
+                                Total de vendas e receita, além do cadastro de
+                                produtos com estoque e upload de imagem.
                             </p>
                         </div>
                     </div>
@@ -252,9 +276,18 @@ import "./projects.css";
                     <h3>Checkout externo de pagamentos</h3>
 
                     <p>
-                        O Mercado Pago assume o processamento do cartão, Pix e
-                        boleto, enquanto a API fica responsável por criar a
-                        preferência e registrar o pedido.
+                        O Mercado Pago assume o processamento do pagamento,
+                        enquanto a API fica responsável por criar a preferência
+                        com os itens do carrinho. Assim, dados de pagamento não
+                        passam pelo sistema.
+                    </p>
+
+                    <h3>Migração do Supabase para o MySQL</h3>
+
+                    <p>
+                        O projeto começou com o Supabase e foi migrado para o
+                        MySQL, com as rotas de produtos, pedidos e usuários da
+                        API adaptadas ao novo banco.
                     </p>
                 </section>
 
@@ -267,10 +300,11 @@ import "./projects.css";
                         <span>HTML</span>
                         <span>CSS</span>
                         <span>JavaScript</span>
+                        <span>TypeScript</span>
                         <span>Node.js</span>
                         <span>Express</span>
-                        <span>Supabase</span>
-                        <span>PostgreSQL</span>
+                        <span>MySQL</span>
+                        <span>Multer</span>
                         <span>Mercado Pago SDK</span>
                     </div>
                 </section>
@@ -280,6 +314,11 @@ import "./projects.css";
                 <div>
                     <span>Tipo</span>
                     <strong>Projeto acadêmico</strong>
+                </div>
+
+                <div>
+                    <span>Equipe</span>
+                    <strong>4 integrantes</strong>
                 </div>
 
                 <div>
@@ -294,12 +333,12 @@ import "./projects.css";
 
                 <div>
                     <span>Backend</span>
-                    <strong>Node.js / Express</strong>
+                    <strong>Node.js / Express / TypeScript</strong>
                 </div>
 
                 <div>
                     <span>Database</span>
-                    <strong>Supabase / PostgreSQL</strong>
+                    <strong>MySQL</strong>
                 </div>
 
                 <div>

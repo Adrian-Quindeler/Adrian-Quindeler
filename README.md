@@ -89,22 +89,40 @@ Aplicação web para gerenciamento de cardápio, usuários e conteúdo.
 * Interface responsiva
 * Banco de dados relacional
 
-[Ver repositório](https://github.com/Adrian-Quindeler/cardapio)
+[Ver site](https://cardapio-three-delta.vercel.app/) · [Ver repositório](https://github.com/Adrian-Quindeler/Cardapio)
+
+---
+
+### Portfólio — Mariana Bernardino
+
+Site de portfólio para uma jornalista, com vídeos, produções de TV, reportagens e galerias de fotos.
+
+**Tecnologias:** Astro · TypeScript · Cloudinary · Vercel
+
+**Destaques técnicos:**
+
+* Site estático com conteúdo separado em catálogos TypeScript
+* Galerias montadas no build a partir das pastas do Cloudinary
+* Imagens com formato, qualidade e tamanho otimizados
+* Tema claro e escuro
+* Interface responsiva e recursos de acessibilidade
+
+[Ver site](https://portfolio-mariana-tau.vercel.app/) · [Ver repositório](https://github.com/Adrian-Quindeler/Portfolio-Jornalista)
 
 ---
 
 ### Sistema de Autoatendimento — Maria Bonita
 
-Sistema de autoatendimento desenvolvido para um estabelecimento comercial.
+Sistema de autoatendimento desenvolvido em equipe para uma lanchonete.
 
-**Tecnologias:** Node.js · Express · JavaScript · TypeScript · PostgreSQL · MySQL
+**Tecnologias:** Node.js · Express · TypeScript · JavaScript · MySQL · Mercado Pago
 
 **Destaques técnicos:**
 
-* Fluxo de seleção de produtos e pedidos
-* Integração com pagamentos
-* Dashboard administrativo
-* Persistência de dados
+* Fluxo de seleção de produtos no totem
+* Pagamento por Pix com o Mercado Pago
+* Painel com vendas, receita e cadastro de produtos
+* Migração do Supabase para o MySQL
 * Organização do projeto para desenvolvimento colaborativo
 
 [Ver repositório](https://github.com/Adrian-Quindeler/Sistema-de-Autoatendimento-MB)

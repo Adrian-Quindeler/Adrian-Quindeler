@@ -35,6 +35,11 @@ import "./projects.css";
                 <span>Drizzle ORM</span>
                 <span>Better Auth</span>
             </div>
+
+            <div class="project-links">
+                <a href="https://cardapio-three-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Adrian-Quindeler/Cardapio" target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
+            </div>
         </header>
 
         <figure class="project-cover">
@@ -67,6 +72,14 @@ import "./projects.css";
                         administrativa concentra o controle do catálogo, dos
                         horários, da marca e dos usuários autorizados.
                     </p>
+
+                    <h3>Meu papel</h3>
+
+                    <p>
+                        Desenvolvi o projeto por completo: interface, painel
+                        administrativo, API, modelagem do banco de dados,
+                        autenticação e publicação.
+                    </p>
                 </section>
 
                 <section>
@@ -83,11 +96,20 @@ import "./projects.css";
                     <ul>
                         <li>Consulta pública do catálogo da loja</li>
                         <li>Organização por categorias e subcategorias</li>
-                        <li>Exibição de preços de varejo e atacado</li>
+                        <li>Preços de varejo e atacado, com a quantidade mínima</li>
                         <li>Indicação de loja aberta ou fechada</li>
                         <li>Atualização de imagens e informações da marca</li>
                         <li>Controle de acesso ao painel administrativo</li>
                     </ul>
+
+                    <h3>Resultado para o cliente</h3>
+
+                    <p>
+                        A própria loja atualiza preços, fotos, produtos e
+                        horários, sem depender de um programador. Quem consulta
+                        encontra em uma única página os preços de varejo e
+                        atacado e sabe na hora se a loja está aberta.
+                    </p>
                 </section>
 
                 <section>
@@ -105,7 +127,8 @@ import "./projects.css";
                     <p>
                         No painel, usuários com os papéis de admin ou manager
                         podem gerenciar categorias, subcategorias, produtos,
-                        usuários, horários e informações da loja.
+                        horários e informações da loja. A gestão de usuários é
+                        exclusiva do admin.
                     </p>
 
                     <p>
@@ -185,16 +208,17 @@ import "./projects.css";
                         <div>
                             <h3>Status da loja</h3>
                             <p>
-                                Horários de funcionamento e indicador de loja
-                                aberta ou fechada.
+                                Indicador de aberta ou fechada calculado no
+                                horário da loja, inclusive quando o expediente
+                                passa da meia-noite.
                             </p>
                         </div>
 
                         <div>
                             <h3>Gestão de produtos</h3>
                             <p>
-                                CRUD de produtos, categorias e subcategorias
-                                pelo painel administrativo.
+                                Cadastro e edição de produtos, categorias e
+                                subcategorias, com filtros e ordem de exibição.
                             </p>
                         </div>
 
@@ -250,7 +274,25 @@ import "./projects.css";
                     <p>
                         O middleware protege as rotas de administração, enquanto
                         a autenticação controla usuários ativos e seus papéis de
-                        acesso.
+                        acesso. O cadastro público é desligado, as tentativas de
+                        login são limitadas e as respostas incluem cabeçalhos de
+                        segurança.
+                    </p>
+
+                    <h3>Imagens sem arquivos órfãos</h3>
+
+                    <p>
+                        Ao trocar a imagem de um produto, a anterior é removida
+                        do Cloudinary. Se o cadastro falhar, o arquivo recém
+                        enviado também é apagado.
+                    </p>
+
+                    <h3>Publicação com migrações</h3>
+
+                    <p>
+                        Cada publicação na Vercel aplica as migrações do banco
+                        antes do build, mantendo o código e a estrutura dos dados
+                        na mesma versão.
                     </p>
                 </section>
 
@@ -271,6 +313,7 @@ import "./projects.css";
                         <span>Better Auth</span>
                         <span>Zod</span>
                         <span>Cloudinary</span>
+                        <span>Vercel</span>
                     </div>
                 </section>
             </article>
@@ -283,7 +326,7 @@ import "./projects.css";
 
                 <div>
                     <span>Status</span>
-                    <strong>Em desenvolvimento</strong>
+                    <strong>No ar</strong>
                 </div>
 
                 <div>
