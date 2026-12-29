@@ -1,6 +1,63 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Carousel from "../../components/Carousel.astro";
 import "./projects.css";
+
+const pasta = "/img/projects/autoatendimento";
+const cliente = { area: "Área do cliente" };
+const admin = { area: "Área administrativa", restrita: true };
+
+const telas = [
+    {
+        ...cliente,
+        src: `${pasta}/01-tela-inicial.webp`,
+        alt: "Tela inicial do totem, com campo para o nome e botão Ver todos os produtos",
+        title: "Boas-vindas",
+        caption: "O cliente informa o nome e segue para o cardápio, sem criar conta.",
+    },
+    {
+        ...cliente,
+        src: `${pasta}/02-cardapio.webp`,
+        alt: "Cardápio do totem com fotos, preços, categorias e busca de produtos",
+        title: "Cardápio",
+        caption: "Produtos com foto e preço, busca por nome e total sempre visível no rodapé.",
+    },
+    {
+        ...cliente,
+        src: `${pasta}/03-combos.webp`,
+        alt: "Cardápio do totem filtrado pela categoria Combos",
+        title: "Filtro por categoria",
+        caption: "Um toque mostra só comidas, bebidas, doces ou combos.",
+    },
+    {
+        ...cliente,
+        src: `${pasta}/04-resumo.webp`,
+        alt: "Resumo da compra com três itens, total de R$ 26,00 e formas de pagamento",
+        title: "Resumo e pagamento",
+        caption: "O cliente confere itens e total antes de seguir para o Mercado Pago ou chamar um atendente.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/05-login.webp`,
+        alt: "Tela de login da equipe, com campos de usuário e senha",
+        title: "Login da equipe",
+        caption: "Só a equipe, com usuário e senha, passa desta tela.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/06-painel.webp`,
+        alt: "Painel administrativo com indicadores de vendas e gráficos de desempenho",
+        title: "Painel de vendas",
+        caption: "Os indicadores do topo vêm dos pedidos. Os quadros de desempenho ainda usam dados de exemplo.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/07-produtos.webp`,
+        alt: "Lista de produtos do painel com busca, filtros e botões Editar e Excluir",
+        title: "Gestão de produtos",
+        caption: "A equipe cadastra, edita e exclui os itens que aparecem no totem.",
+    },
+];
 ---
 
 <Layout
@@ -23,8 +80,9 @@ import "./projects.css";
             <h1>Autoatendimento — Maria Bonita</h1>
 
             <p class="project-subtitle">
-                Sistema de autoatendimento para lanchonete com montagem do
-                pedido no totem, pagamento por Pix e painel administrativo.
+                O cliente monta o pedido no totem e paga por Pix ou cartão de
+                débito. A equipe cuida do cardápio e dos pedidos em um painel
+                separado, com login.
             </p>
 
             <div class="project-technologies">
@@ -43,37 +101,30 @@ import "./projects.css";
             </div>
         </header>
 
-        <figure class="project-cover">
-            <img
-                src="/img/projects/autoatendimento-cover.jpg"
-                alt="Interface do sistema de autoatendimento Maria Bonita"
-                width="1567"
-                height="1004"
-            />
+        <p class="project-note">
+            <strong>São duas áreas separadas.</strong> O cliente usa só o totem.
+            O painel administrativo é exclusivo da equipe e exige login.
+        </p>
 
-            <figcaption>
-                Interface do autoatendimento da lanchonete Maria Bonita.
-            </figcaption>
-        </figure>
+        <Carousel label="Telas do autoatendimento" slides={telas} width={1260} height={848} />
 
         <div class="project-layout">
             <article class="project-content">
                 <section>
                     <p class="section-eyebrow">01 · Visão geral</p>
-
                     <h2>Sobre o projeto</h2>
 
                     <p>
-                        O sistema de Autoatendimento Maria Bonita foi criado
-                        para agilizar pedidos e pagamentos em uma lanchonete
-                        com grande fluxo de clientes.
+                        O Autoatendimento Maria Bonita leva o pedido da
+                        lanchonete para o totem: o cliente escolhe os
+                        produtos, confere o total e paga sem depender do
+                        balcão.
                     </p>
 
                     <p>
-                        A solução permite que vários clientes façam seus
-                        pedidos simultaneamente em totens independentes,
-                        reduzindo filas e organizando o atendimento desde a
-                        escolha dos produtos até a finalização pela equipe.
+                        O objetivo é aliviar as filas nos horários de maior
+                        movimento, com vários totens atendendo ao mesmo
+                        tempo e a equipe acompanhando tudo em um só painel.
                     </p>
 
                     <h3>Meu papel</h3>
@@ -88,58 +139,59 @@ import "./projects.css";
 
                 <section>
                     <p class="section-eyebrow">02 · Problema</p>
-
                     <h2>O que o sistema resolve?</h2>
 
                     <p>
-                        O sistema reduz a dependência do atendimento manual no
-                        momento do pedido, distribuindo a operação entre totens
-                        e oferecendo um fluxo simples para o cliente.
+                        Quando todo pedido passa pelo balcão, o atendimento
+                        anda no ritmo de quem anota e cobra. O sistema
+                        divide esse trabalho entre os totens e deixa a
+                        equipe livre para preparar e entregar.
                     </p>
+
+                    <h3>Para o cliente</h3>
 
                     <ul>
-                        <li>Redução de filas em horários de alta movimentação</li>
-                        <li>Pedidos simultâneos em totens independentes</li>
-                        <li>Seleção de produtos com controle de quantidade</li>
-                        <li>Busca de produtos por nome no totem</li>
-                        <li>Pagamento por Pix pelo Mercado Pago</li>
-                        <li>Lista de pedidos em aberto para a equipe</li>
-                        <li>Visualização de vendas e produtos no painel</li>
+                        <li>Monta o pedido no próprio ritmo, vendo fotos e preços</li>
+                        <li>Acompanha o total durante toda a compra</li>
+                        <li>Revisa os itens antes de pagar</li>
+                        <li>Paga por Pix, débito ou em dinheiro com um atendente</li>
                     </ul>
 
-                    <h3>Resultado para o cliente</h3>
+                    <h3>Para a equipe</h3>
 
-                    <p>
-                        O cliente monta o pedido no próprio ritmo e vê o total
-                        antes de pagar, com menos dependência do balcão. A
-                        equipe atualiza o catálogo sem mexer no código e
-                        acompanha a quantidade de vendas e a receita no painel.
-                    </p>
+                    <ul>
+                        <li>Recebe cada pedido com cliente, itens, valor e pagamento</li>
+                        <li>Atualiza preços e produtos sem mexer no código</li>
+                        <li>Consulta o total de vendas e o valor médio por pedido</li>
+                    </ul>
                 </section>
 
                 <section>
                     <p class="section-eyebrow">03 · Solução</p>
-
                     <h2>Como funciona</h2>
 
+                    <h3>No totem, com o cliente</h3>
+
                     <p>
-                        O cliente começa informando seu nome na tela inicial do
-                        totem. Em seguida, navega pelo catálogo e escolhe os
-                        produtos, ajustando a quantidade de cada item antes de
-                        revisar o pedido.
+                        O cliente informa o nome, navega pelo cardápio por
+                        categoria ou busca e ajusta a quantidade de cada
+                        item. No resumo, confere o pedido e segue para o
+                        Mercado Pago.
+                    </p>
+
+                    <h3>No painel, com a equipe</h3>
+
+                    <p>
+                        Depois do login, a equipe vê os pedidos em aberto,
+                        identifica quais já foram pagos e finaliza os
+                        entregues. No mesmo painel, mantém nome, preço,
+                        categoria, estoque e foto dos produtos.
                     </p>
 
                     <p>
-                        Na tela de pagamento, o sistema apresenta os produtos,
-                        os valores individuais e o total da compra. A integração
-                        com o Mercado Pago cria a preferência e abre o checkout
-                        com Pix como forma de pagamento padrão.
-                    </p>
-
-                    <p>
-                        No painel, a equipe acompanha os pedidos em aberto,
-                        finaliza os que já foram entregues e mantém o catálogo,
-                        com preço, categoria, estoque e imagem de cada produto.
+                        Abrir o totem encerra a sessão administrativa.
+                        Assim, quem está comprando não chega ao painel,
+                        mesmo que digite o endereço dele.
                     </p>
                 </section>
 
@@ -150,8 +202,8 @@ import "./projects.css";
 
                     <p>
                         A interface do totem utiliza HTML, CSS e JavaScript
-                        para conduzir o cliente entre as telas e manter os
-                        produtos selecionados no armazenamento local.
+                        para conduzir o cliente entre as telas e manter o
+                        carrinho no navegador durante a compra.
                     </p>
 
                     <div class="architecture">
@@ -191,64 +243,85 @@ import "./projects.css";
                     </div>
 
                     <p>
-                        O backend em Node.js, Express e TypeScript expõe a API
-                        REST de produtos, pedidos, usuários e upload de imagens,
-                        acessa o MySQL com consultas parametrizadas e integra o
-                        pagamento ao Mercado Pago.
+                        O backend em Node.js, Express e TypeScript atende o
+                        totem e o painel. As rotas administrativas exigem
+                        sessão, as consultas ao MySQL são parametrizadas e o
+                        pagamento é integrado ao Mercado Pago.
                     </p>
                 </section>
 
                 <section>
                     <p class="section-eyebrow">05 · Funcionalidades</p>
-
                     <h2>Principais funcionalidades</h2>
+
+                    <h3>Área do cliente</h3>
 
                     <div class="feature-grid">
                         <div>
-                            <h3>Identificação do cliente</h3>
+                            <h3>Cardápio com fotos</h3>
                             <p>
-                                Tela inicial para informar o nome, exibido
-                                durante a compra.
+                                Produtos separados por categoria, com busca
+                                por nome que ignora acentos.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Seleção de produtos</h3>
+                            <h3>Carrinho no totem</h3>
                             <p>
-                                Catálogo por categoria, com busca por nome e
-                                controle de quantidade.
+                                Quantidade ajustada no próprio produto, com
+                                número de itens e total no rodapé.
                             </p>
                         </div>
 
                         <div>
                             <h3>Resumo da compra</h3>
                             <p>
-                                Exibição dos itens, valores individuais e total
-                                antes da confirmação.
+                                Itens, valores e total conferidos antes do
+                                pagamento.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Pagamento por Pix</h3>
+                            <h3>Pagamento</h3>
                             <p>
-                                Checkout integrado ao Mercado Pago, aberto a
-                                partir do resumo da compra.
+                                Pix ou cartão de débito na página do Mercado
+                                Pago.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3>Área administrativa</h3>
+
+                    <div class="feature-grid">
+                        <div>
+                            <h3>Pedidos em aberto</h3>
+                            <p>
+                                Lista com cliente, itens, valor e situação
+                                do pagamento, com busca e finalização.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Gestão de pedidos</h3>
+                            <h3>Gestão de produtos</h3>
                             <p>
-                                Lista de pedidos em aberto para a equipe, com
-                                itens, valor, pagamento e finalização.
+                                Cadastro, edição e exclusão, com filtros,
+                                ordenação e envio de foto.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Painel administrativo</h3>
+                            <h3>Indicadores de vendas</h3>
                             <p>
-                                Total de vendas e receita, além do cadastro de
-                                produtos com estoque e upload de imagem.
+                                Total vendido, pedidos finalizados, valor
+                                médio e pedidos em aberto.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Acesso com login</h3>
+                            <p>
+                                Páginas e dados do painel disponíveis só
+                                para quem entrou com usuário e senha.
                             </p>
                         </div>
                     </div>
@@ -256,40 +329,48 @@ import "./projects.css";
 
                 <section>
                     <p class="section-eyebrow">06 · Decisões técnicas</p>
-
                     <h2>Algumas decisões importantes</h2>
 
-                    <h3>Totens independentes</h3>
+                    <h3>Preço conferido no servidor</h3>
 
                     <p>
-                        Cada totem conduz seu próprio fluxo de compra, o que
-                        permite que vários clientes façam pedidos ao mesmo tempo
-                        sem concentrar a operação em um único ponto de entrada.
+                        O valor cobrado vem do banco de dados, não do
+                        navegador. Se um preço mudar durante a compra, o
+                        cliente é avisado e refaz o pedido.
                     </p>
 
-                    <h3>Armazenamento local do pedido</h3>
+                    <h3>Pagamento confirmado na origem</h3>
 
                     <p>
-                        Os produtos selecionados ficam armazenados localmente no
-                        navegador durante a navegação, preservando o carrinho
-                        entre as telas do processo de compra.
+                        Um pedido só é marcado como pago depois que o
+                        servidor consulta o Mercado Pago. O aviso automático
+                        cobre também quem paga e fecha a página. Os dados do
+                        cartão não passam pelo sistema.
                     </p>
 
-                    <h3>Checkout externo de pagamentos</h3>
+                    <h3>Sem pedido duplicado</h3>
 
                     <p>
-                        O Mercado Pago assume o processamento do pagamento,
-                        enquanto a API fica responsável por criar a preferência
-                        com os itens do carrinho. Assim, dados de pagamento não
-                        passam pelo sistema.
+                        Se o cliente tentar pagar de novo com o mesmo
+                        carrinho, a cobrança já criada é reaproveitada. Se a
+                        cobrança falhar, o pedido não fica na lista da
+                        equipe.
+                    </p>
+
+                    <h3>Acesso protegido</h3>
+
+                    <p>
+                        As senhas são guardadas com hash, as
+                        tentativas de login são limitadas e as fotos
+                        enviadas são validadas pelo conteúdo do arquivo.
                     </p>
 
                     <h3>Migração do Supabase para o MySQL</h3>
 
                     <p>
-                        O projeto começou com o Supabase e foi migrado para o
-                        MySQL, com as rotas de produtos, pedidos e usuários da
-                        API adaptadas ao novo banco.
+                        O projeto começou com o Supabase e foi migrado para
+                        o MySQL, com as rotas de produtos, pedidos e
+                        usuários adaptadas ao novo banco.
                     </p>
                 </section>
 

@@ -1,0 +1,269 @@
+---
+interface Slide {
+    src: string;
+    alt: string;
+    area: string;
+    restrita?: boolean;
+    title: string;
+    caption: string;
+}
+
+interface Props {
+    label: string;
+    slides: Slide[];
+    width: number;
+    height: number;
+}
+
+const { label, slides, width, height } = Astro.props;
+
+// Um atalho por área, apontando para a primeira tela dela
+const areas = slides
+    .map(({ area, restrita }, index) => ({ area, restrita, index }))
+    .filter(({ area }, i, lista) => lista.findIndex((item) => item.area === area) === i);
+---
+
+<section class="carousel" aria-roledescription="carrossel" aria-label={label} data-carousel>
+    <div class="carousel-bar" data-controls hidden>
+        <div class="carousel-areas">
+            {areas.map(({ area, restrita, index }) => (
+                <button type="button" class:list={["carousel-area", { restrita }]} data-area={area} data-go={index} aria-pressed={index === 0 ? "true" : "false"}>
+                    {restrita && <i class="fa-solid fa-lock" aria-hidden="true"></i>}
+                    {area}
+                </button>
+            ))}
+        </div>
+
+        <div class="carousel-controls">
+            <button type="button" class="carousel-button" data-step="-1" aria-label="Tela anterior">
+                <span aria-hidden="true">←</span>
+            </button>
+            <span class="carousel-count" role="status" data-count>Tela 1 de {slides.length}</span>
+            <button type="button" class="carousel-button" data-step="1" aria-label="Próxima tela">
+                <span aria-hidden="true">→</span>
+            </button>
+        </div>
+    </div>
+
+    <ul class="carousel-track" tabindex="0" aria-label={`${label}: role para o lado`} data-track>
+        {slides.map((slide, index) => (
+            <li class="carousel-slide" data-area={slide.area}>
+                <figure>
+                    <img src={slide.src} alt={slide.alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} />
+
+                    <figcaption>
+                        <span class:list={["carousel-badge", { restrita: slide.restrita }]}>
+                            {slide.restrita && <i class="fa-solid fa-lock" aria-hidden="true"></i>}
+                            {slide.area}
+                        </span>
+                        <strong>{slide.title}</strong>
+                        <span>{slide.caption}</span>
+                    </figcaption>
+                </figure>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<script>
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
+        const track = carousel.querySelector<HTMLElement>("[data-track]")!;
+        const count = carousel.querySelector<HTMLElement>("[data-count]")!;
+        const areas = carousel.querySelectorAll<HTMLElement>(".carousel-area");
+        const slides = [...track.children] as HTMLElement[];
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        let current = 0;
+        let timer: number | undefined;
+
+        function show(index: number) {
+            current = index;
+            const text = `Tela ${index + 1} de ${slides.length}`;
+            if (count.textContent !== text) count.textContent = text;
+            areas.forEach((area) => {
+                area.setAttribute("aria-pressed", String(area.dataset.area === slides[index].dataset.area));
+            });
+        }
+
+        function goTo(index: number) {
+            show((index + slides.length) % slides.length);
+            track.scrollTo({
+                left: slides[current].offsetLeft - slides[0].offsetLeft,
+                behavior: reduced.matches ? "auto" : "smooth",
+            });
+        }
+
+        // Sem JavaScript, os botões ficam ocultos e a rolagem lateral continua funcionando
+        carousel.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+
+        carousel.addEventListener("click", (event) => {
+            const button = (event.target as HTMLElement).closest("button");
+            if (button?.dataset.step) goTo(current + Number(button.dataset.step));
+            if (button?.dataset.go) goTo(Number(button.dataset.go));
+        });
+
+        // Toque, trackpad ou teclado: atualiza quando a rolagem para
+        track.addEventListener("scroll", () => {
+            clearTimeout(timer);
+            timer = window.setTimeout(() => {
+                const step = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+                const position = track.scrollLeft / step;
+                const index = Math.round(position);
+                // Fora do encaixe, a animação ainda não terminou
+                if (slides[index] && Math.abs(position - index) < 0.02) show(index);
+            }, 120);
+        });
+    });
+</script>
+
+<style>
+    .carousel {
+        max-width: 56rem;
+        margin-bottom: 4rem;
+    }
+
+    .carousel-bar:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .carousel-areas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .carousel-area,
+    .carousel-button {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--color-text);
+        font-family: var(--font-display);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-area {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+    }
+
+    .carousel-area:hover,
+    .carousel-button:hover {
+        border-color: var(--color-text);
+    }
+
+    .carousel-area[aria-pressed="true"] {
+        border-color: var(--color-accent);
+        background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    }
+
+    .carousel-track {
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        list-style: none;
+    }
+
+    .carousel-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .carousel-slide figure {
+        margin: 0;
+    }
+
+    .carousel-slide img {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+    }
+
+    .carousel-slide figcaption {
+        display: grid;
+        justify-items: start;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        color: var(--text-secondary);
+        font-size: var(--text-base);
+        line-height: 1.6;
+    }
+
+    .carousel-slide strong {
+        color: var(--color-text);
+        font-family: var(--font-display);
+        font-size: var(--text-lg);
+        line-height: 1.4;
+    }
+
+    .carousel-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid var(--color-accent);
+        border-radius: var(--radius-sm);
+        color: var(--color-accent);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .carousel-badge.restrita {
+        border-color: var(--color-text);
+        background: var(--color-text);
+        color: var(--color-bg);
+    }
+
+    .carousel-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .carousel-button {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .carousel-count {
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 640px) {
+        .carousel {
+            margin-bottom: 3rem;
+        }
+
+        .carousel-areas,
+        .carousel-controls {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .carousel-area {
+            flex: 1 1 auto;
+            justify-content: center;
+            padding-inline: 0.75rem;
+        }
+    }
+</style>

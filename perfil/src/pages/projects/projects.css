@@ -115,6 +115,28 @@
     color: var(--text-secondary);
 }
 
+.project-note {
+    max-width: 56rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    line-height: 1.7;
+    text-wrap: pretty;
+    color: var(--text-secondary);
+}
+
+.project-note strong {
+    color: var(--color-text);
+}
+
+/* Títulos que separam grupos de cartões */
+.project-content section > .feature-grid + h3 {
+    margin-top: 2.5rem;
+}
+
 .project-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 15rem;

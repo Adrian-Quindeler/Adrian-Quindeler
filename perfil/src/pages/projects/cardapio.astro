@@ -1,6 +1,63 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Carousel from "../../components/Carousel.astro";
 import "./projects.css";
+
+const pasta = "/img/projects/cardapio";
+const cliente = { area: "Área do cliente" };
+const admin = { area: "Área administrativa", restrita: true };
+
+const telas = [
+    {
+        ...cliente,
+        src: `${pasta}/01-inicio.webp`,
+        alt: "Início do cardápio com banner da loja, categorias e fotos de picolés",
+        title: "Início do cardápio",
+        caption: "O cliente abre o link e já vê os produtos, sem login nem cadastro.",
+    },
+    {
+        ...cliente,
+        src: `${pasta}/02-potes.webp`,
+        alt: "Potes de 1 litro com foto, preço de varejo e preço de atacado",
+        title: "Varejo e atacado",
+        caption: "Quando há preço de atacado, ele aparece no cartão com a quantidade mínima.",
+    },
+    {
+        ...cliente,
+        src: `${pasta}/03-adicionais.webp`,
+        alt: "Lista de adicionais com preços e rodapé com os horários da loja",
+        title: "Adicionais e horários",
+        caption: "O topo avisa se a loja está aberta, e o rodapé traz os horários da semana.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/04-login.webp`,
+        alt: "Tela de login do painel, com campos de usuário e senha",
+        title: "Login da equipe",
+        caption: "Só entram usuários ativos, cadastrados por um administrador.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/05-painel.webp`,
+        alt: "Início do painel com atalhos para categorias, produtos, horários e usuários",
+        title: "Início do painel",
+        caption: "Atalhos levam direto ao que a loja mais precisa atualizar.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/06-produtos.webp`,
+        alt: "Lista de produtos do painel com ordem, categoria, subcategoria e status",
+        title: "Gestão de produtos",
+        caption: "A loja define preço, foto, ordem e quais produtos aparecem no cardápio.",
+    },
+    {
+        ...admin,
+        src: `${pasta}/07-horarios.webp`,
+        alt: "Formulário com os horários de abertura e fechamento de cada dia",
+        title: "Horários da loja",
+        caption: "Os horários salvos aqui definem o aviso de aberto ou fechado no cardápio.",
+    },
+];
 ---
 
 <Layout
@@ -23,8 +80,8 @@ import "./projects.css";
             <h1>Cardápio — Mamute BR 262</h1>
 
             <p class="project-subtitle">
-                Cardápio digital e painel administrativo para uma sorveteria,
-                com catálogo público, controle de produtos e gestão da loja.
+                O cliente consulta produtos e preços pelo link, sem cadastro. A
+                sorveteria atualiza tudo em um painel próprio, com login.
             </p>
 
             <div class="project-technologies">
@@ -42,18 +99,12 @@ import "./projects.css";
             </div>
         </header>
 
-        <figure class="project-cover">
-            <img
-                src="/img/projects/cardapio-cover.jpg"
-                alt="Cardápio digital da sorveteria Mamute BR 262"
-                width="1672"
-                height="940"
-            />
+        <p class="project-note">
+            <strong>São duas áreas separadas.</strong> O cliente só consulta o
+            cardápio. O painel administrativo é exclusivo da loja e exige login.
+        </p>
 
-            <figcaption>
-                Cardápio público da Mamute BR 262 e sua experiência de consulta de produtos.
-            </figcaption>
-        </figure>
+        <Carousel label="Telas do cardápio" slides={telas} width={1260} height={848} />
 
         <div class="project-layout">
             <article class="project-content">
@@ -63,16 +114,15 @@ import "./projects.css";
                     <h2>Sobre o projeto</h2>
 
                     <p>
-                        O Cardápio é uma aplicação web desenvolvida para a
-                        sorveteria Mamute BR 262, reunindo a apresentação do
-                        catálogo e a administração das informações da loja.
+                        O Cardápio é o catálogo online da sorveteria Mamute
+                        BR 262. Reúne picolés, potes, caixas e adicionais em
+                        uma página que abre no celular ou no computador.
                     </p>
 
                     <p>
-                        A home é pública e permite consultar produtos, preços,
-                        categorias, imagens e o status de funcionamento. A área
-                        administrativa concentra o controle do catálogo, dos
-                        horários, da marca e dos usuários autorizados.
+                        Por trás dele há um painel em que a própria loja
+                        cuida de produtos, preços, fotos, horários e
+                        usuários.
                     </p>
 
                     <h3>Meu papel</h3>
@@ -90,28 +140,28 @@ import "./projects.css";
                     <h2>O que o sistema resolve?</h2>
 
                     <p>
-                        O sistema substitui um cardápio difícil de atualizar por
-                        uma experiência digital centralizada, mantendo as
-                        informações exibidas ao cliente alinhadas com a operação.
+                        Um cardápio difícil de atualizar logo fica com preço
+                        antigo e produto que não existe mais. Aqui, o que a
+                        loja salva no painel é o que o cliente vê.
                     </p>
+
+                    <h3>Para o cliente</h3>
 
                     <ul>
-                        <li>Consulta pública do catálogo da loja</li>
-                        <li>Organização por categorias e subcategorias</li>
-                        <li>Preços de varejo e atacado, com a quantidade mínima</li>
-                        <li>Indicação de loja aberta ou fechada</li>
-                        <li>Atualização de imagens e informações da marca</li>
-                        <li>Controle de acesso ao painel administrativo</li>
+                        <li>Vê fotos e preços sem instalar nada nem criar conta</li>
+                        <li>Encontra os produtos por categoria, tipo ou tamanho</li>
+                        <li>Compara o preço de varejo com o de atacado</li>
+                        <li>Sabe na hora se a loja está aberta</li>
                     </ul>
 
-                    <h3>Resultado para o cliente</h3>
+                    <h3>Para a loja</h3>
 
-                    <p>
-                        A própria loja atualiza preços, fotos, produtos e
-                        horários, sem depender de um programador. Quem consulta
-                        encontra em uma única página os preços de varejo e
-                        atacado e sabe na hora se a loja está aberta.
-                    </p>
+                    <ul>
+                        <li>Atualiza preços, fotos e horários sem depender de programador</li>
+                        <li>Tira um produto do cardápio sem apagar o cadastro</li>
+                        <li>Troca o nome, a logo e a imagem de destaque</li>
+                        <li>Escolhe quem acessa o painel e com qual permissão</li>
+                    </ul>
                 </section>
 
                 <section>
@@ -119,24 +169,27 @@ import "./projects.css";
 
                     <h2>Como funciona</h2>
 
+                    <h3>No cardápio, com o cliente</h3>
+
                     <p>
-                        Na área pública, os dados do cardápio são carregados no
-                        servidor e enviados para a interface. A troca de
-                        subcategoria acontece no cliente sem uma nova consulta
-                        ao banco, deixando a navegação mais imediata.
+                        Os dados chegam prontos do servidor. Ao trocar de
+                        tipo ou tamanho, a lista muda na hora, sem uma nova
+                        consulta ao banco.
+                    </p>
+
+                    <h3>No painel, com a loja</h3>
+
+                    <p>
+                        Depois do login, a equipe gerencia categorias,
+                        subcategorias, produtos, horários e informações da
+                        loja. Há dois papéis, administrador e gerente, e só
+                        o administrador gerencia usuários.
                     </p>
 
                     <p>
-                        No painel, usuários com os papéis de admin ou manager
-                        podem gerenciar categorias, subcategorias, produtos,
-                        horários e informações da loja. A gestão de usuários é
-                        exclusiva do admin.
-                    </p>
-
-                    <p>
-                        As alterações passam por handlers de API, validação e
-                        services antes de chegar aos repositories responsáveis
-                        pelo acesso ao banco.
+                        Quem apenas consulta o cardápio não tem acesso ao
+                        painel: sem uma sessão válida, o sistema leva à tela
+                        de login.
                     </p>
                 </section>
 
@@ -198,53 +251,77 @@ import "./projects.css";
 
                     <h2>Principais funcionalidades</h2>
 
+                    <h3>Área do cliente</h3>
+
                     <div class="feature-grid">
                         <div>
-                            <h3>Cardápio público</h3>
+                            <h3>Catálogo por categoria</h3>
                             <p>
-                                Catálogo de produtos ativos com categorias,
-                                imagens e preços de varejo e atacado.
+                                Produtos ativos com foto, separados por
+                                categoria e subcategoria, na ordem definida
+                                pela loja.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Status da loja</h3>
+                            <h3>Varejo e atacado</h3>
                             <p>
-                                Indicador de aberta ou fechada calculado no
-                                horário da loja, inclusive quando o expediente
-                                passa da meia-noite.
+                                Preços no mesmo cartão, com a quantidade
+                                mínima quando há atacado.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Gestão de produtos</h3>
+                            <h3>Loja aberta ou fechada</h3>
                             <p>
-                                Cadastro e edição de produtos, categorias e
-                                subcategorias, com filtros e ordem de exibição.
+                                Aviso calculado no horário da loja,
+                                inclusive quando o expediente passa da
+                                meia-noite.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Autenticação</h3>
+                            <h3>Acesso livre</h3>
                             <p>
-                                Login protegido, usuários inativos bloqueados e
-                                papéis de admin e manager.
+                                Consulta direta pelo link, sem cadastro nem
+                                aplicativo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3>Área administrativa</h3>
+
+                    <div class="feature-grid">
+                        <div>
+                            <h3>Gestão do catálogo</h3>
+                            <p>
+                                Cadastro e edição de categorias,
+                                subcategorias e produtos, com filtros e
+                                ordem de exibição.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Identidade da loja</h3>
+                            <h3>Horários e identidade</h3>
                             <p>
-                                Gerenciamento de nome, logo e imagem de destaque
-                                com upload de arquivos.
+                                Horário de cada dia, nome, logo e imagem de
+                                destaque da loja.
                             </p>
                         </div>
 
                         <div>
-                            <h3>Painel responsivo</h3>
+                            <h3>Usuários e permissões</h3>
                             <p>
-                                Dashboard com atalhos e menu lateral em drawer
-                                para uso em telas menores.
+                                Papéis de administrador e gerente, com
+                                bloqueio de usuários inativos.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Painel no celular</h3>
+                            <p>
+                                Atalhos na tela inicial e menu lateral
+                                adaptado a telas menores.
                             </p>
                         </div>
                     </div>
@@ -258,9 +335,8 @@ import "./projects.css";
                     <h3>Leitura no servidor</h3>
 
                     <p>
-                        A home carrega os dados no servidor e passa as informações
-                        como props para a interface, evitando consultas extras ao
-                        trocar filtros de categoria.
+                        O cardápio é montado no servidor com uma única carga de
+                        dados. Trocar de filtro não gera novas consultas ao banco.
                     </p>
 
                     <h3>Camadas para escrita</h3>
@@ -274,11 +350,10 @@ import "./projects.css";
                     <h3>Autorização no painel</h3>
 
                     <p>
-                        O middleware protege as rotas de administração, enquanto
-                        a autenticação controla usuários ativos e seus papéis de
-                        acesso. O cadastro público é desligado, as tentativas de
-                        login são limitadas e as respostas incluem cabeçalhos de
-                        segurança.
+                        A sessão é conferida na entrada do painel, nas
+                        páginas e na API. O cadastro público é desligado, as
+                        tentativas de login são limitadas e as respostas
+                        incluem cabeçalhos de segurança.
                     </p>
 
                     <h3>Imagens sem arquivos órfãos</h3>
